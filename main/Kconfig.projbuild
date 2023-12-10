@@ -1,0 +1,58 @@
+menu "Tracker"
+
+config TRACKER_ID
+    string "Device name"
+    default "tracker1"
+
+config TRACKER_INTERVAL
+    int "Seconds between readings"
+    range 1 3600
+    default 30
+
+choice TRACKER_LINK
+    prompt "Connection"
+    default TRACKER_LINK_LTE
+
+config TRACKER_LINK_LTE
+    bool "LTE (EC200U)"
+
+config TRACKER_LINK_WIFI
+    bool "Wi-Fi"
+
+endchoice
+
+config TRACKER_APN
+    string "SIM APN"
+    depends on TRACKER_LINK_LTE
+    default ""
+    help
+        Leave empty to use the one supplied by the network.
+
+config TRACKER_SSID
+    string "Wi-Fi name"
+    depends on TRACKER_LINK_WIFI
+    default ""
+
+config TRACKER_WIFI_PASS
+    string "Wi-Fi password"
+    depends on TRACKER_LINK_WIFI
+    default ""
+
+config TRACKER_BROKER
+    string "MQTT server address"
+    default ""
+
+config TRACKER_PORT
+    int "MQTT server port"
+    range 1 65535
+    default 1883
+
+config TRACKER_USER
+    string "MQTT user"
+    default ""
+
+config TRACKER_PASS
+    string "MQTT password"
+    default ""
+
+endmenu
