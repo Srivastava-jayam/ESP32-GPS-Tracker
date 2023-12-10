@@ -1,0 +1,7 @@
+build/
+sdkconfig
+sdkconfig.old
+__pycache__/
+*.db
+test/run
+test/run.exe
